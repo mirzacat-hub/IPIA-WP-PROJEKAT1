@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="bs">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Kviz | Kursevi IPI</title>
+		<link rel="stylesheet" href="css/izgled.css" type="text/css" />
+		<link rel="stylesheet" href="css/kviz.css" type="text/css" />
+        <link rel="icon" href="favicon.ico" />
+    </head>
+    <body class="page-kviz">
+		<header>
+			<a href="index.html">
+				<img src="slike/logo-ipi.png" alt="Kursevi IPI">
+			</a>
+			<nav>
+				<ul>
+					<li><a href="index.html">O kursevima</a></li>
+					<li><a href="popis.html">Popis kurseva</a></li>
+					<li><a href="raspored.html">Raspored kurseva</a></li>
+					<li class="has-sub"><a href="StudentFunZone.html" class="active">Student Fun Zone</a>
+						<ul class="submenu">
+						<li><a href="bingo.html">Bingo</a></li>
+						<li><a href="kviz.html" class="active">Kviz</a></li>
+						<li><a href="visionboard.html">Vision Board</a></li>
+						<li><a href="kanban.html">Kanban ploča</a></li>
+						<li><a href="whiteboard.html">Interaktivni Whiteboard</a></li>
+						<li><a href="akvarijum.html">Akvarijum</a></li>
+						</ul>
+					</li>
+					<li><a href="kontakt.html">Kontakt</a></li>
+				</ul>
+			</nav>
+		</header>
+		<article>
+			<h2>Student Fun Zone &ndash; Kviz</h2>
+			<p>Osam pitanja o web tehnologijama. Redoslijed pitanja i odgovora se miješa pri svakom pokretanju.</p>
+			<div class="progress" aria-hidden="true"><div id="bar"></div></div>
+			<div class="quiz" id="quiz">
+				<p class="meta" id="meta"></p>
+				<p class="question" id="question"></p>
+				<div class="answers" id="answers"></div>
+				<p class="feedback" id="feedback" role="status"></p>
+				<button type="button" class="next" id="nextBtn" hidden>Sljedeće pitanje</button>
+			</div>
+			<div class="quiz result" id="result" hidden>
+				<h3>Rezultat</h3>
+				<p class="score" id="score"></p>
+				<p id="best"></p>
+				<button type="button" class="restart" id="restartBtn">Igraj ponovo</button>
+			</div>
+        </article>
+        <footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
+		<script src="js/kviz.js"></script>
+    </body>
+</html>
