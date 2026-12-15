@@ -1,0 +1,31 @@
+/* Akvarijum - ograniceno na .page-akvarijum */
+.page-akvarijum .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    background: #f0f0f0;
+    border: 1px solid #6d6c6c;
+    border-radius: 6px;
+}
+.page-akvarijum .group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.page-akvarijum .toolbar label { width: auto; }
+.page-akvarijum .toolbar select { width: auto; margin: 0; padding: 6px; }
+.page-akvarijum .toolbar input[type=checkbox] { margin: 0 4px 0 0; }
+.page-akvarijum .toolbar input[type=color] { width: 40px; height: 30px; padding: 0; border: 1px solid #6d6c6c; background: none; cursor: pointer; }
+.page-akvarijum .toolbar button { padding: 8px 14px; cursor: pointer; }
+.page-akvarijum .toolbar button:hover { background: #8f0b0c; }
+.page-akvarijum .swatch { width: 26px; height: 26px; padding: 0 !important; border: 2px solid #fff !important; border-radius: 50%; box-shadow: 0 0 0 1px #6d6c6c; }
+
+.page-akvarijum canvas {
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    border: 4px solid #484645;
+    border-radius: 6px;
+    touch-action: none;
+}
+.page-akvarijum .status { margin: 8px 0 0; min-height: 1.4em; color: #6d6c6c; }
