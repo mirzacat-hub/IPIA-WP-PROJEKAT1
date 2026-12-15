@@ -1,0 +1,29 @@
+/* Whiteboard - ograniceno na .page-whiteboard */
+.page-whiteboard .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    background: #f0f0f0;
+    border: 1px solid #6d6c6c;
+    border-radius: 6px;
+}
+.page-whiteboard .toolbar label { width: auto; margin-right: 4px; color: #484645; }
+.page-whiteboard .toolbar button { padding: 8px 14px; cursor: pointer; }
+.page-whiteboard .toolbar button:hover { background: #8f0b0c; }
+.page-whiteboard .toolbar button[aria-pressed="true"] { background: #333; }
+
+.page-whiteboard canvas {
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    background: #fff;
+    border: 2px solid #6d6c6c;
+    border-radius: 6px;
+    touch-action: none;
+    cursor: url('../slike/marker.png') 0 30, crosshair;
+}
+.page-whiteboard canvas.erasing { cursor: cell; }
