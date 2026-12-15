@@ -1,0 +1,27 @@
+/* Kviz - ograniceno na .page-kviz */
+.page-kviz .quiz { max-width: 640px; }
+.page-kviz .progress { height: 8px; background: #e8e8e8; border-radius: 4px; overflow: hidden; margin-bottom: 6px; }
+.page-kviz .progress > div { height: 100%; width: 0; background: #c30f10; transition: width 0.3s; }
+.page-kviz .meta { color: #6d6c6c; margin: 0 0 14px; }
+.page-kviz .question { font-size: 18px; font-weight: bold; color: #484645; margin: 0 0 14px; }
+
+.page-kviz .answers { display: grid; gap: 8px; }
+.page-kviz .answers button {
+    padding: 12px 14px;
+    text-align: left;
+    font-weight: normal;
+    font-size: 14px;
+    color: #484645;
+    background: #f0f0f0;
+    border: 2px solid #6d6c6c;
+    cursor: pointer;
+}
+.page-kviz .answers button:hover:not(:disabled) { background: #f7dcdc; }
+.page-kviz .answers button.correct { background: #d6f0df; border-color: #2e8b57; }
+.page-kviz .answers button.wrong { background: #f9d6d6; border-color: #c30f10; }
+.page-kviz .answers button:disabled { cursor: default; }
+
+.page-kviz .feedback { min-height: 3em; margin: 12px 0 8px; }
+.page-kviz .next, .page-kviz .restart { cursor: pointer; }
+.page-kviz .next:hover, .page-kviz .restart:hover { background: #8f0b0c; }
+.page-kviz .result .score { font-size: 32px; font-weight: bold; color: #c30f10; margin: 6px 0; }
