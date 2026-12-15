@@ -41,6 +41,10 @@ const DECOR = {
 let items = [];
 let food = [];
 let bubbles = [];
+let ripples = [];
+const RIPPLE_TIME = 1.2;   // trajanje krugova (s)
+const SCARE_RADIUS = 230;  // koliko daleko od kucanja ribe se uplase (px)
+const SCARE_TIME = 1.6;    // koliko dugo riba bjezi (s) // krugovi na vodi nakon kucanja po staklu
 let selected = null;
 let drag = null;
 let waterBase = "#2a8fd6";
@@ -189,7 +193,7 @@ function drawDecor(d) {
 function drawFish(f) {
   const sp = SPECIES[f.vrsta];
   const rx = sp.duzina / 2, ry = sp.visina / 2;
-  const wag = Math.sin(time * 7 + f.x * 0.05) * 0.2;
+  const wag = Math.sin(time * (f.strah > 0 ? 18 : 7) + f.x * 0.05) * 0.2;
 
   ctx.save();
   ctx.translate(f.x, f.y);
@@ -261,6 +265,17 @@ function drawScene(showUI) {
     ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   });
 
+  ripples.forEach(r => {
+    const a = 1 - r.age / RIPPLE_TIME;
+    ctx.lineWidth = 3;
+    [0, 22].forEach(lag => {
+      const rad = (r.age * 150) - lag;
+      if (rad <= 0) return;
+      ctx.strokeStyle = "rgba(255,255,255," + (a * 0.8).toFixed(2) + ")";
+      ctx.beginPath(); ctx.arc(r.x, r.y, rad, 0, Math.PI * 2); ctx.stroke();
+    });
+  });
+
   if (showUI && selected) {
     const b = bounds(selected);
     ctx.save();
@@ -288,7 +303,12 @@ function update(dt) {
       }
     });
 
-    if (target) {
+    if (it.strah > 0) {
+      // uplasena riba bjezi od mjesta kucanja i ne mari za hranu
+      it.strah -= dt;
+      it.dir = it.bijeg;
+      it.x = clamp(it.x + it.bijeg * sp.brzina * 240 * dt, sp.duzina / 2 + 4, W - sp.duzina / 2 - 4);
+    } else if (target) {
       const dx = target.x - it.x;
       if (Math.abs(dx) > 3) it.dir = dx > 0 ? 1 : -1;
       it.x += Math.sign(dx) * Math.min(Math.abs(dx), sp.brzina * 110 * dt);
@@ -323,6 +343,9 @@ function update(dt) {
   }
   bubbles.forEach(b => { b.y -= b.vy * dt; b.x += Math.sin(time * 3 + b.ph) * 0.3; });
   bubbles = bubbles.filter(b => b.y > -10);
+
+  ripples.forEach(r => { r.age += dt; });
+  ripples = ripples.filter(r => r.age < RIPPLE_TIME);
 }
 
 let last = performance.now();
@@ -396,6 +419,26 @@ document.addEventListener("keydown", e => {
     e.preventDefault();
     removeSelected();
   }
+});
+
+// ===== Kucanje po staklu: dvoklik na praznu vodu =====
+canvas.addEventListener("dblclick", e => {
+  const p = pointerPos(e);
+  if (hitTest(p)) return; // dvoklik na ribu ili dekoraciju se ne racuna
+  ripples.push({ x: p.x, y: p.y, age: 0 });
+
+  let scared = 0;
+  items.forEach(it => {
+    if (it.tip !== "riba") return;
+    if (Math.hypot(it.x - p.x, it.y - p.y) < SCARE_RADIUS) {
+      it.strah = SCARE_TIME;
+      it.bijeg = it.x >= p.x ? 1 : -1;   // pliva od mjesta kucanja
+      const [lo, hi] = zoneRange(it);
+      it.ty = rand(lo, hi);               // usput promijeni dubinu u svojoj zoni
+      scared++;
+    }
+  });
+  setStatus(scared ? "Kucnuli ste po staklu. Uplašeno riba: " + scared + "." : "Kucnuli ste po staklu, ali nijedna riba nije blizu.");
 });
 
 // ===== Toolbar =====
