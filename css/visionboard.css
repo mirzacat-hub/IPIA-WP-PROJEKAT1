@@ -1,0 +1,77 @@
+/* Vision Board - sve pravila su ogranicena na .page-vision da ne diraju ostatak sajta */
+.page-vision .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    background: #f0f0f0;
+    border: 1px solid #6d6c6c;
+    border-radius: 6px;
+}
+
+.page-vision .toolbar button { padding: 8px 14px; font-size: 13px; cursor: pointer; }
+.page-vision .toolbar button:hover { background: #8f0b0c; }
+
+.page-vision #board {
+    position: relative;
+    height: 540px;
+    background: url('../slike/pluto.jpg');
+    background-size: cover;
+    border-radius: 6px;
+    box-shadow: inset 0 4px 15px rgba(0,0,0,0.35);
+    overflow: hidden;
+}
+
+.page-vision .note,
+.page-vision .quote,
+.page-vision .pinned-img {
+    position: absolute;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: move;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.page-vision .note { min-width: 110px; min-height: 60px; max-width: 200px; font-size: 14px; color: #333; outline: none; }
+.page-vision .note.color1 { background: #fdfd96; }
+.page-vision .note.color2 { background: #ffb6b9; }
+.page-vision .note.color3 { background: #c6f1e7; }
+.page-vision .note.color4 { background: #f6d6ad; }
+.page-vision .note.color5 { background: #d4a5a5; }
+.page-vision .note.color6 { background: #b5ead7; }
+
+.page-vision .quote {
+    width: 200px;
+    background: #fff5e6;
+    color: #4b382a;
+    font-family: Georgia, serif;
+    font-style: italic;
+    text-align: center;
+    outline: none;
+}
+
+.page-vision .pinned-img { background: #fff; box-shadow: none; padding: 6px; }
+.page-vision .pinned-img img { float: none; margin: 0; display: block; width: 120px; height: auto; border-radius: 6px; pointer-events: none; }
+
+.page-vision .delete-btn {
+    position: absolute;
+    top: 0;
+    right: 4px;
+    padding: 0;
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+.page-vision .note:hover .delete-btn,
+.page-vision .quote:hover .delete-btn,
+.page-vision .pinned-img:hover .delete-btn,
+.page-vision .delete-btn:focus-visible { opacity: 1; }
+.page-vision .delete-btn:hover { background: none; transform: scale(1.2); }
+
+.page-vision .status { margin: 8px 0 0; min-height: 1.4em; color: #6d6c6c; }
+.page-vision .txt { outline: none; min-height: 1.2em; }
+.page-vision .txt:focus { background: rgba(255,255,255,0.35); }
