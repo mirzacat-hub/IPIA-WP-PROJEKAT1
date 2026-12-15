@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="bs">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Interaktivni Whiteboard | Kursevi IPI</title>
+		<link rel="stylesheet" href="css/izgled.css" type="text/css" />
+		<link rel="stylesheet" href="css/modal.css" type="text/css" />
+		<link rel="stylesheet" href="css/whiteboard.css" type="text/css" />
+        <link rel="icon" href="favicon.ico" />
+    </head>
+    <body class="page-whiteboard">
+		<header>
+			<a href="index.html">
+				<img src="slike/logo-ipi.png" alt="Kursevi IPI">
+			</a>
+			<nav>
+				<ul>
+					<li><a href="index.html">O kursevima</a></li>
+					<li><a href="popis.html">Popis kurseva</a></li>
+					<li><a href="raspored.html">Raspored kurseva</a></li>
+					<li class="has-sub"><a href="StudentFunZone.html" class="active">Student Fun Zone</a>
+						<ul class="submenu">
+						<li><a href="bingo.html">Bingo</a></li>
+						<li><a href="kviz.html">Kviz</a></li>
+						<li><a href="visionboard.html">Vision Board</a></li>
+						<li><a href="kanban.html">Kanban ploča</a></li>
+						<li><a href="whiteboard.html" class="active">Interaktivni Whiteboard</a></li>
+						<li><a href="akvarijum.html">Akvarijum</a></li>
+						</ul>
+					</li>
+					<li><a href="kontakt.html">Kontakt</a></li>
+				</ul>
+			</nav>
+		</header>
+		<article>
+			<h2>Student Fun Zone &ndash; Interaktivni Whiteboard</h2>
+			<p>Crtajte mišem, prstom ili olovkom. Gumica briše samo nacrtano, a PNG se snima s bijelom pozadinom.</p>
+			<div class="toolbar">
+				<label for="colorPicker">Boja:</label>
+				<input type="color" id="colorPicker" value="#c30f10">
+
+				<label for="brushSize">Četka:</label>
+				<input type="range" id="brushSize" min="1" max="30" value="4">
+				<span id="brushValue">4 px</span>
+
+				<button type="button" id="eraserBtn" aria-pressed="false">Briši</button>
+				<button type="button" id="clearBtn">Čista ploča</button>
+				<button type="button" id="saveBtn">Snimi kao PNG</button>
+				<button type="button" id="pdfBtn">Snimi kao PDF</button>
+				<button type="button" id="mailBtn">Pošalji mailom</button>
+			</div>
+			<canvas id="board" width="900" height="500"></canvas>
+        </article>
+        <footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
+		<script src="js/izvoz.js"></script>
+		<script src="js/whiteboard.js"></script>
+    </body>
+</html>
