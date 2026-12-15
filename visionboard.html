@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="bs">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Vision Board | Kursevi IPI</title>
+		<link rel="stylesheet" href="css/izgled.css" type="text/css" />
+		<link rel="stylesheet" href="css/modal.css" type="text/css" />
+		<link rel="stylesheet" href="css/visionboard.css" type="text/css" />
+        <link rel="icon" href="favicon.ico" />
+    </head>
+    <body class="page-vision">
+		<header>
+			<a href="index.html">
+				<img src="slike/logo-ipi.png" alt="Kursevi IPI">
+			</a>
+			<nav>
+				<ul>
+					<li><a href="index.html">O kursevima</a></li>
+					<li><a href="popis.html">Popis kurseva</a></li>
+					<li><a href="raspored.html">Raspored kurseva</a></li>
+					<li class="has-sub"><a href="StudentFunZone.html" class="active">Student Fun Zone</a>
+						<ul class="submenu">
+						<li><a href="bingo.html">Bingo</a></li>
+						<li><a href="kviz.html">Kviz</a></li>
+						<li><a href="visionboard.html" class="active">Vision Board</a></li>
+						<li><a href="kanban.html">Kanban ploča</a></li>
+						<li><a href="whiteboard.html">Interaktivni Whiteboard</a></li>
+						<li><a href="akvarijum.html">Akvarijum</a></li>
+						</ul>
+					</li>
+					<li><a href="kontakt.html">Kontakt</a></li>
+				</ul>
+			</nav>
+		</header>
+		<article>
+			<h2>Student Fun Zone &ndash; Vision Board</h2>
+			<p>Dodajte bilješke, slike i citate, premještajte ih mišem i snimite ploču. Tekst u bilješkama se uređuje klikom.</p>
+			<div class="toolbar">
+				<button type="button" id="addNoteBtn">+ Post It</button>
+				<button type="button" id="addImageBtn">+ Slika</button>
+				<button type="button" id="addQuoteBtn">+ Citat</button>
+				<button type="button" id="saveBtn">Snimi</button>
+				<button type="button" id="pdfBtn">Snimi kao PDF</button>
+				<button type="button" id="mailBtn">Pošalji mailom</button>
+				<button type="button" id="clearBtn">Očisti ploču</button>
+			</div>
+			<div id="board"></div>
+			<p class="status" id="status" role="status"></p>
+        </article>
+        <footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
+		<script src="js/izvoz.js"></script>
+		<script src="js/visionboard.js"></script>
+    </body>
+</html>
