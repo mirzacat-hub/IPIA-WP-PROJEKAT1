@@ -1,0 +1,50 @@
+/* Kanban - ograniceno na .page-kanban */
+.page-kanban .buttons { margin-bottom: 16px; }
+.page-kanban .buttons button { margin: 0 8px 8px 0; cursor: pointer; }
+.page-kanban button:hover { background: #8f0b0c; }
+
+.page-kanban .board { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+
+.page-kanban .column {
+    flex: 1 1 220px;
+    background: #f0f0f0;
+    border-top: 4px solid #c30f10;
+    border-radius: 6px;
+    padding: 10px 12px 14px;
+}
+.page-kanban .column[data-status="progress"] { border-top-color: #e08a00; }
+.page-kanban .column[data-status="done"] { border-top-color: #2e8b57; }
+.page-kanban .column h2 { margin: 0 0 6px; font-size: 16px; text-align: center; }
+.page-kanban .count { font-weight: normal; color: #6d6c6c; font-size: 12px; }
+
+.page-kanban .taskList { min-height: 220px; padding-bottom: 20px; }
+.page-kanban .taskList.over { outline: 2px dashed #c30f10; outline-offset: -4px; }
+
+.page-kanban .task {
+    position: relative;
+    background: #fff7a8;
+    padding: 10px 28px 10px 10px;
+    margin: 10px 0;
+    border-radius: 6px;
+    cursor: grab;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    word-wrap: break-word;
+}
+.page-kanban .task:active { cursor: grabbing; }
+.page-kanban .task.dragging { opacity: 0.5; }
+
+.page-kanban .task .del {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    padding: 0 6px;
+    background: none;
+    color: #b30000;
+    font-size: 16px;
+    line-height: 1.2;
+}
+.page-kanban .task .del:hover { background: none; transform: scale(1.2); }
+
+.page-kanban #clearYes { background: #333; }
+.page-kanban #clearYes:hover { background: #000; }
