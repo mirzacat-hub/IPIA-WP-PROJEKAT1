@@ -1,0 +1,246 @@
+html
+{
+    
+    background: #7b7775;
+}
+
+body
+{
+    font-size:12px;
+    font-family: Verdana, Arial, sans-serif;
+    color:#484645;
+    margin:0;
+    line-height:1.6;
+}
+
+header img
+{
+    margin: 10px 0 10px 30px;
+}
+
+header, article
+{
+    width:80%;
+    margin: 0px auto;
+    background-color: white;
+}
+
+nav
+{
+    background-color: #c30f10;
+    border-bottom: 3px solid #8f0b0c;
+}
+
+nav a, nav a:hover, nav a:visited, nav a:active
+
+{
+    color:white;
+    padding:10px 20px;
+    display:inline-block;
+    text-transform:uppercase;
+}
+
+nav a
+{
+    
+    text-decoration: none;
+}
+
+nav a:hover
+{
+    
+    text-decoration: underline;
+}
+
+nav ul
+{
+    list-style: none;
+    margin:0;
+    padding:0;
+}
+
+nav ul li
+{
+    
+    display:inline-block;
+}
+
+a, a:hover, a:visited, a:active
+{
+    color: #c30f10;
+    font-weight:bold;
+}
+
+h2, h3
+{
+    color: #c30f10;
+}
+
+article
+{
+    padding :20px 40px;
+    box-sizing: border-box;
+    
+    border-bottom: 2px solid #c00000;
+    min-height:600px;
+}
+
+article img
+{
+    float:right;
+    margin-right:15px;
+    margin-bottom:15px;
+}
+
+footer
+{
+    padding-top: 15px;
+    min-height: 30px;
+    background: #7b7775;
+    color:white;
+    text-align:center;
+}
+
+table
+{
+    border-collapse: collapse;
+}
+
+td, th
+{
+    font-size:12px;
+    border: solid 1px #6d6c6c;
+    padding:5px 3px;
+}
+
+th
+{
+    color:#6d6c6c;
+    background-color: #f7dcdc;
+    height:30px;
+}
+
+td:nth-child(4)
+{
+    text-align: right;
+    padding-right: 5px;
+}
+
+tr:nth-child(odd)
+{
+    background-color: #e8e8e8;
+}
+
+iframe
+{
+    margin-top:20px;
+}
+
+fieldset
+{
+    width:50%;
+    margin-bottom:15px;
+    background-color:#f0f0f0;
+}
+
+fieldset legend
+{
+    color: #c30f10;
+    font-weight:bold;
+}
+
+label
+{
+    display:inline-block;
+    width:30%;
+}
+
+input[type=radio] + label, input[type=checkbox] + label
+{
+    width:auto;
+}
+
+select, input[type=text], input[type=email], textarea
+{
+    box-sizing: border-box;
+    width:60%;
+    margin-bottom: 5px;
+}
+
+input[type=checkbox]
+{
+    margin-left:30%;
+}
+
+button
+{
+    background-color: #c30f10;
+    color:white;
+    font-weight:bold;
+    border:none;
+    padding:10px 30px;
+    border-radius:5px;
+    
+}
+
+/* ===== Izmjene (projekat WP 2025/2026) ===== */
+
+html { background: #5e5a58; }
+
+body { font-family: "Segoe UI", Verdana, Arial, sans-serif; font-size: 13px; }
+
+header { box-shadow: 0 2px 0 rgba(0,0,0,0.08); }
+
+article { box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+
+nav a.active { background: #8f0b0c; }
+
+/* Padajuci podmeni za Student Fun Zone */
+nav .has-sub { position: relative; }
+
+nav .has-sub > a::after { content: " \25BE"; }
+
+nav .submenu {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 100%;
+    min-width: 230px;
+    background: #9e0c0d;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+    z-index: 100;
+}
+
+nav .submenu li { display: block; }
+
+nav .submenu a {
+    display: block;
+    text-transform: none;
+    padding: 10px 20px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+nav .submenu a:hover { background: #7a090a; }
+
+nav .has-sub:hover .submenu,
+nav .has-sub:focus-within .submenu { display: block; }
+
+nav a:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+
+/* Lista igara na Student Fun Zone */
+.igre { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.igre li a {
+    display: block;
+    padding: 18px;
+    border: 2px solid #c30f10;
+    border-radius: 6px;
+    text-decoration: none;
+}
+.igre li a:hover { background: #f7dcdc; }
+.igre small { display: block; font-weight: normal; color: #6d6c6c; margin-top: 4px; }
+
+@media (max-width: 800px) {
+    header, article { width: 100%; }
+    article { padding: 15px 18px; }
+    nav a { padding: 8px 12px; }
+}
