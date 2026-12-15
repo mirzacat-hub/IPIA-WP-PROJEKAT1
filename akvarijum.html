@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="bs">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Akvarijum | Kursevi IPI</title>
+		<link rel="stylesheet" href="css/izgled.css" type="text/css" />
+		<link rel="stylesheet" href="css/modal.css" type="text/css" />
+		<link rel="stylesheet" href="css/akvarijum.css" type="text/css" />
+        <link rel="icon" href="favicon.ico" />
+    </head>
+    <body class="page-akvarijum">
+		<header>
+			<a href="index.html">
+				<img src="slike/logo-ipi.png" alt="Kursevi IPI">
+			</a>
+			<nav>
+				<ul>
+					<li><a href="index.html">O kursevima</a></li>
+					<li><a href="popis.html">Popis kurseva</a></li>
+					<li><a href="raspored.html">Raspored kurseva</a></li>
+					<li class="has-sub"><a href="StudentFunZone.html" class="active">Student Fun Zone</a>
+						<ul class="submenu">
+						<li><a href="bingo.html">Bingo</a></li>
+						<li><a href="kviz.html">Kviz</a></li>
+						<li><a href="visionboard.html">Vision Board</a></li>
+						<li><a href="kanban.html">Kanban ploča</a></li>
+						<li><a href="whiteboard.html">Interaktivni Whiteboard</a></li>
+						<li><a href="akvarijum.html" class="active">Akvarijum</a></li>
+						</ul>
+					</li>
+					<li><a href="kontakt.html">Kontakt</a></li>
+				</ul>
+			</nav>
+		</header>
+		<article>
+			<h2>Student Fun Zone &ndash; Akvarijum</h2>
+			<p>Dodajte ribe i dekoracije, povucite ih mišem, promijenite boju vode i nahranite ribe. Klik označava element, a taster Delete ga uklanja. Svaka riba živi u svojoj zoni i ne može napustiti nju.</p>
+			<div class="toolbar">
+				<div class="group">
+					<label for="fishSelect">Riba:</label>
+					<select id="fishSelect"></select>
+					<button type="button" id="addFishBtn">Dodaj ribu</button>
+				</div>
+				<div class="group">
+					<label for="decorSelect">Dekoracija:</label>
+					<select id="decorSelect"></select>
+					<button type="button" id="addDecorBtn">Dodaj</button>
+				</div>
+				<div class="group">
+					<label for="waterColor">Voda:</label>
+					<input type="color" id="waterColor" value="#2a8fd6">
+					<button type="button" class="swatch" data-color="#2a8fd6" style="background:#2a8fd6" aria-label="Plava voda"></button>
+					<button type="button" class="swatch" data-color="#1fb5a8" style="background:#1fb5a8" aria-label="Tirkizna voda"></button>
+					<button type="button" class="swatch" data-color="#4caf50" style="background:#4caf50" aria-label="Zelena voda"></button>
+					<button type="button" class="swatch" data-color="#2c3e75" style="background:#2c3e75" aria-label="Tamna voda"></button>
+				</div>
+				<div class="group">
+					<button type="button" id="feedBtn">Nahrani ribe</button>
+					<button type="button" id="removeBtn">Ukloni označeno</button>
+					<button type="button" id="clearBtn">Očisti akvarijum</button>
+					<label><input type="checkbox" id="zonesToggle"> Prikaži zone</label>
+				</div>
+				<div class="group">
+					<button type="button" id="pngBtn">Snimi kao PNG</button>
+					<button type="button" id="pdfBtn">Snimi kao PDF</button>
+					<button type="button" id="mailBtn">Pošalji mailom</button>
+				</div>
+			</div>
+			<canvas id="tank" width="900" height="520" tabindex="0" aria-label="Akvarijum"></canvas>
+			<p class="status" id="status" role="status"></p>
+        </article>
+        <footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
+		<script src="js/izvoz.js"></script>
+		<script src="js/akvarijum.js"></script>
+    </body>
+</html>
