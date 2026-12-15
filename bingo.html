@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="bs">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Bingo | Kursevi IPI</title>
+		<link rel="stylesheet" href="css/izgled.css" type="text/css" />
+		<link rel="stylesheet" href="css/bingo.css" type="text/css" />
+        <link rel="icon" href="favicon.ico" />
+    </head>
+    <body class="page-bingo">
+		<header>
+			<a href="index.html">
+				<img src="slike/logo-ipi.png" alt="Kursevi IPI">
+			</a>
+			<nav>
+				<ul>
+					<li><a href="index.html">O kursevima</a></li>
+					<li><a href="popis.html">Popis kurseva</a></li>
+					<li><a href="raspored.html">Raspored kurseva</a></li>
+					<li class="has-sub"><a href="StudentFunZone.html" class="active">Student Fun Zone</a>
+						<ul class="submenu">
+						<li><a href="bingo.html" class="active">Bingo</a></li>
+						<li><a href="kviz.html">Kviz</a></li>
+						<li><a href="visionboard.html">Vision Board</a></li>
+						<li><a href="kanban.html">Kanban ploča</a></li>
+						<li><a href="whiteboard.html">Interaktivni Whiteboard</a></li>
+						<li><a href="akvarijum.html">Akvarijum</a></li>
+						</ul>
+					</li>
+					<li><a href="kontakt.html">Kontakt</a></li>
+				</ul>
+			</nav>
+		</header>
+		<article>
+			<h2>Student Fun Zone &ndash; Bingo</h2>
+			<p>Izvlačite brojeve i označavajte ih na svom kartonu. Pobjeđuje prvi popunjeni red, kolona ili dijagonala. Možete označiti samo brojeve koji su već izvučeni.</p>
+			<div class="layout">
+				<div class="card">
+					<div class="card-grid" id="cardGrid"></div>
+				</div>
+				<div class="panel">
+					<div class="ball"><small id="ballLetter"></small><span id="ballNumber">?</span></div>
+					<div class="controls">
+						<button type="button" id="drawBtn">Izvuci broj</button>
+						<button type="button" id="newBtn">Nova igra</button>
+					</div>
+					<p class="status" id="status" role="status"></p>
+					<h3>Izvučeni brojevi</h3>
+					<ul class="history" id="history"></ul>
+				</div>
+			</div>
+        </article>
+        <footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
+		<script src="js/bingo.js"></script>
+    </body>
+</html>
